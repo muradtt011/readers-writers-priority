@@ -1,0 +1,140 @@
+=== Readers Writers Log ===
+
+[Reader 3] START reading (activeReaders=1)
+[Reader 0] START reading (activeReaders=2)
+[Reader 4] START reading (activeReaders=3)
+[Reader 5] START reading (activeReaders=4)
+[Reader 6] START reading (activeReaders=5)
+[Writer] Attempting to start writing.
+[Writer] Waiting... (writerActive=False, activeReaders=5)
+[Reader 2] Blocked (writerActive=False, writerWaiting=True)
+[Reader 1] Blocked (writerActive=False, writerWaiting=True)
+[Reader 7] Blocked (writerActive=False, writerWaiting=True)
+----- LOG ENTRY -----
+Operation: READ
+Writer Active: False
+Writer Waiting: True
+Active Readers: 5
+Readers in Replica: [2, 2, 1]
+Reader used Replica: replicas1.txt
+Read Content Snippet: "..."
+---------------------
+
+[Reader 0] END reading (activeReaders=4)
+----- LOG ENTRY -----
+Operation: READ
+Writer Active: False
+Writer Waiting: True
+Active Readers: 4
+Readers in Replica: [2, 1, 1]
+Reader used Replica: replicas0.txt
+Read Content Snippet: "..."
+---------------------
+
+[Reader 3] END reading (activeReaders=3)
+----- LOG ENTRY -----
+Operation: READ
+Writer Active: False
+Writer Waiting: True
+Active Readers: 3
+Readers in Replica: [1, 1, 1]
+Reader used Replica: replicas1.txt
+Read Content Snippet: "..."
+---------------------
+
+[Reader 6] END reading (activeReaders=2)
+----- LOG ENTRY -----
+Operation: READ
+Writer Active: False
+Writer Waiting: True
+Active Readers: 2
+Readers in Replica: [1, 0, 1]
+Reader used Replica: replicas0.txt
+Read Content Snippet: "..."
+---------------------
+
+[Reader 5] END reading (activeReaders=1)
+----- LOG ENTRY -----
+Operation: READ
+Writer Active: False
+Writer Waiting: True
+Active Readers: 1
+Readers in Replica: [0, 0, 1]
+Reader used Replica: replicas2.txt
+Read Content Snippet: "..."
+---------------------
+
+[Reader 4] END reading (activeReaders=0)
+[Writer] START writing
+----- LOG ENTRY -----
+Operation: WRITE #1
+Writer Active: True
+Writer Waiting: False
+Active Readers: 0
+Readers in Replica: [0, 0, 0]
+New Content Snippet: " Write #1 @ Sun Mar  8 17:19:11 2026 Random data = 9752 ..."
+---------------------
+
+[Writer] END writing
+[Reader 7] START reading (activeReaders=1)
+[Reader 1] START reading (activeReaders=2)
+[Reader 2] START reading (activeReaders=3)
+[Writer] Attempting to start writing.
+[Writer] Waiting... (writerActive=False, activeReaders=3)
+----- LOG ENTRY -----
+Operation: READ
+Writer Active: False
+Writer Waiting: True
+Active Readers: 3
+Readers in Replica: [1, 1, 1]
+Reader used Replica: replicas1.txt
+Read Content Snippet: " Write #1 @ Sun Mar  8 17:19:11 2026 Random data = 9752 ..."
+---------------------
+
+[Reader 1] END reading (activeReaders=2)
+----- LOG ENTRY -----
+Operation: READ
+Writer Active: False
+Writer Waiting: True
+Active Readers: 2
+Readers in Replica: [1, 0, 1]
+Reader used Replica: replicas0.txt
+Read Content Snippet: " Write #1 @ Sun Mar  8 17:19:11 2026 Random data = 9752 ..."
+---------------------
+
+[Reader 7] END reading (activeReaders=1)
+----- LOG ENTRY -----
+Operation: READ
+Writer Active: False
+Writer Waiting: True
+Active Readers: 1
+Readers in Replica: [0, 0, 1]
+Reader used Replica: replicas2.txt
+Read Content Snippet: " Write #1 @ Sun Mar  8 17:19:11 2026 Random data = 9752 ..."
+---------------------
+
+[Reader 2] END reading (activeReaders=0)
+[Writer] START writing
+----- LOG ENTRY -----
+Operation: WRITE #2
+Writer Active: True
+Writer Waiting: False
+Active Readers: 0
+Readers in Replica: [0, 0, 0]
+New Content Snippet: " Write #2 @ Sun Mar  8 17:19:12 2026 Random data = 7337 ..."
+---------------------
+
+[Writer] END writing
+[Writer] Attempting to start writing.
+[Writer] START writing
+----- LOG ENTRY -----
+Operation: WRITE #3
+Writer Active: True
+Writer Waiting: False
+Active Readers: 0
+Readers in Replica: [0, 0, 0]
+New Content Snippet: " Write #3 @ Sun Mar  8 17:19:13 2026 Random data = 5595 ..."
+---------------------
+
+[Writer] END writing
+All readers and writer finished.
